@@ -1,0 +1,28 @@
+# Библиотека дискретных алгоритмов шумоподавления аддитивных стационарных и нестационарных шумов.
+## Алгоритмы
+* [Spectral Substraction](#general-info)
+
+## Spectral Substraction
+Алгоритм подавления стационарных аддитивных шумов.\
+_**Стационарные**_ (белые) шумы характеризуются постоянством средних параметров (интенсивности, распределения интенсивности по спектру, автокорреляционной функции).\
+_**Аддитивность**_ шума означает, что шум суммируется с "чистым" сигналом y[t] и не зависит от него:\
+
+<p align="center"> 
+   <img src="http://latex.codecogs.com/gif.latex?x[t]%20=%20y[t]%20+%20noise[t]" border="0"/>
+</p>
+
+Алгоритм:
+1) Разложим исходный сигнал <img src="http://latex.codecogs.com/gif.latex?%20x[t]%20"/> и сигнал шума <img src="http://latex.codecogs.com/gif.latex?%20noise[t]%20"/> с помощью кратковременного (оконного) преобразования Фурье (STFT), компактно локализующего энергию сигнала.\
+Получим <img src="http://latex.codecogs.com/gif.latex?\hat{x}[f, t]=stft(x[t])"/> и <img src="http://latex.codecogs.com/gif.latex?\hat{noise}[f, t]=stft(noise[t])"/> - комплексные матрицы коэффициентов STFT.\
+Заметим, что из свойств коэффициентов ряда Фурье следует:
+* Амплитудный спектр сигнала - модуль коэффициентов <img src="http://latex.codecogs.com/gif.latex?x_{a}[f, t] = abs(\hat{x}[f, t])"/> 
+* Фазовый спектр сигнала - аргумент коэффициентов <img src="http://latex.codecogs.com/gif.latex?x_{ph}[f, t] = angle(\hat{x}[f, t])"/> 
+2) Составим вычитаемый слепок шума <img src="http://latex.codecogs.com/gif.latex?%20footprint[f]%20"/>. Слепок шума получается усреднением по времени амплитуд спектра, взятых из заранее подготовленного участка шума, не содержащего полезного сигнала. <p align="center"> <img src="http://latex.codecogs.com/gif.latex? footprint[f]=\frac{\sum\limits_{t=1}^{K}abs(\hat{noise}[f, t])}{K}">\
+<img src="http://latex.codecogs.com/gif.latex?f"/> – индекс преобразования Фурье,соответствующий частоте,\
+<img src="http://latex.codecogs.com/gif.latex?t"/> – номер текущего STFT окна,\
+<img src="http://latex.codecogs.com/gif.latex?K"/> – количество окон в участке с шумом </p>
+3) Чтобы получить амплитудный спектр "чистого" сигнала, вычтем слепок шума из амплитудного спектра исходного сигнала по формуле: <p align="center"> <img src="http://latex.codecogs.com/gif.latex? y_a[f,t]=max(0, x_a[f,t]-footprint[f])">\
+<img src="http://latex.codecogs.com/gif.latex?x_a[f,t]"/> и <img src="http://latex.codecogs.com/gif.latex?y_a[f,t]"/> – амплитудные спектры исходного(зашумленного) и "чиcтого" сигнала соответственно,\
+<img src="http://latex.codecogs.com/gif.latex?k"/> – коэффициент подавления</p>
+4) Сделаем обратное SFTF преобразование "очищенной" комплексной матрицы исходного сигнала, получим "чиcтый" сигнал <p align="center"> <img src="http://latex.codecogs.com/gif.latex?y[f, t] = istft(y_a[f,t]e^{i%20x_{ph}[f, t]})"/>\
+<img src="http://latex.codecogs.com/gif.latex?x_{ph}[f,t]"/> – фазовый спектр исходного сигнала </p>
