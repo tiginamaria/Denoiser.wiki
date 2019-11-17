@@ -45,5 +45,6 @@ _**Аддитивность**_ шума означает, что шум сумм
 <img src="http://latex.codecogs.com/gif.latex?W[n]=(w_{i}...w_{p})^{T}"/>\
 <img src="http://latex.codecogs.com/gif.latex?e[n]=d[n]-W[n]*X[n]"/>\
 <img src="http://latex.codecogs.com/gif.latex?W[n+1]=W[n]-\mu*e[n]*X[n]"/>\
-Подробное доказательство [LMS](https://en.wikipedia.org/wiki/Least_mean_squares_filter)
-
+Подробное доказательство [LMS](https://en.wikipedia.org/wiki/Least_mean_squares_filter)\
+Результат:
+![lms](https://user-images.githubusercontent.com/31625351/69008652-05f8f900-095e-11ea-9433-3df3c19648a9.png)
