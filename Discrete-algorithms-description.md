@@ -2,6 +2,7 @@
 ## Алгоритмы
 * [Spectral Subtraction](#spectral-subtraction)
 * [Adaptive Filter](#adaptive-filter)
+* [LogMMSE](#logMMSE)
 
 ## Spectral Subtraction
 Алгоритм подавления стационарных аддитивных шумов.\
