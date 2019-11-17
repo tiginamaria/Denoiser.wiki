@@ -1,7 +1,7 @@
 # Библиотека дискретных алгоритмов шумоподавления аддитивных стационарных и нестационарных шумов.
 ## Алгоритмы
-* [Spectral Subtraction](#spectral_subtraction)
-* [Adaptive filter](#adaptive_filter)
+* [Spectral Subtraction](#spectral-subtraction)
+* [Adaptive filter](#adaptive-filter)
 
 ## Spectral Subtraction
 Алгоритм подавления стационарных аддитивных шумов.\
