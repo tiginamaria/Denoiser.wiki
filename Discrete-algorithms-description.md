@@ -27,7 +27,7 @@ _**Аддитивность**_ шума означает, что шум сумм
 <img src="http://latex.codecogs.com/gif.latex?k"/> – коэффициент подавления</p>
 4) Сделаем обратное SFTF преобразование "очищенной" комплексной матрицы исходного сигнала, получим "чиcтый" сигнал <p align="center"> <img src="http://latex.codecogs.com/gif.latex?y[f, t] = istft(y_a[f,t]e^{i%20x_{ph}[f, t]})"/>\
 <img src="http://latex.codecogs.com/gif.latex?x_{ph}[f,t]"/> – фазовый спектр исходного сигнала </p>
-
+![ss](https://user-images.githubusercontent.com/31625351/69008697-920b2080-095e-11ea-86cf-9cd4d52fa81b.png)
 
 ## Adaptive Filter
 Адаптивный фильтр - система с линейным фильтром, имеющим передаточную функцию, контролируемую переменными параметрами и средствами для установки этих параметров согласно оптимизационному алгоритму. Чтобы построить алгоритм адаптивной фильтрации, нужно выбрать хороший оптимизационный алгоритм.
@@ -46,5 +46,4 @@ _**Аддитивность**_ шума означает, что шум сумм
 <img src="http://latex.codecogs.com/gif.latex?e[n]=d[n]-W[n]*X[n]"/>\
 <img src="http://latex.codecogs.com/gif.latex?W[n+1]=W[n]-\mu*e[n]*X[n]"/>\
 Подробное доказательство [LMS](https://en.wikipedia.org/wiki/Least_mean_squares_filter)\
-Результат:
 ![lms](https://user-images.githubusercontent.com/31625351/69008652-05f8f900-095e-11ea-9433-3df3c19648a9.png)
